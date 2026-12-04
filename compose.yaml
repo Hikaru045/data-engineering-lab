@@ -42,6 +42,21 @@ services:
       - pgadmin-data:/var/lib/pgadmin
     networks:
         - data_engineering-net
+
+  dbt:
+    build:
+      context: ./dbt
+      dockerfile: Dockerfile
+    working_dir: /app
+    environment:
+      POSTGRES_DATABASE: ${POSTGRES_DATABASE}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - ./dbt:/app
+    networks:
+        - data_engineering-net
+
       
 volumes:
   sqlserver-data:
